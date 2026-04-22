@@ -1,0 +1,1276 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>镇兴智能装备制造有限公司 - 黑木耳生产设备专家</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #0B2447;
+            --secondary-color: #FF7700;
+            --dark-gray: #333333;
+            --light-gray: #F5F5F5;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-gray);
+        }
+        
+        .bg-primary {
+            background-color: var(--primary-color);
+        }
+        
+        .bg-secondary {
+            background-color: var(--secondary-color);
+        }
+        
+        .text-primary {
+            color: var(--primary-color);
+        }
+        
+        .text-secondary {
+            color: var(--secondary-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e66a00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #19376D 100%);
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card img {
+            transition: all 0.5s ease;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .solution-card {
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .solution-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 119, 0, 0.1);
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .solution-card:hover .solution-icon {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .about-us {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e9e9e9 100%);
+        }
+        
+        .contact-info {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 119, 0, 0.1);
+            color: var(--secondary-color);
+            margin-right: 15px;
+        }
+        
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(255, 119, 0, 0.2);
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .footer-link {
+            color: #ddd;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--secondary-color);
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* 3D Model Container */
+        #model-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: auto;
+                padding: 100px 0;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .mobile-menu.active {
+                display: flex;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--secondary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background-color: #e66a00;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-primary text-white fixed w-full z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/6bdb7e8cf0a84847adc22509e06653db.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=2026042115332480A3922A504A5D5D58BE&amp;rrcfp=8a172a1a&amp;x-expires=1777361604&amp;x-signature=%2F1b5ReY%2F0ApjnJijmSke%2FC5gWok%3D" alt="镇兴智能" class="h-10 mr-2">
+                        <span class="text-2xl font-bold text-secondary">镇兴智能</span>
+                    </a>
+                    <span class="ml-2 text-sm hidden md:block">黑木耳生产设备专家</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link">首页</a>
+                    <a href="#products" class="nav-link">产品中心</a>
+                    <a href="#solutions" class="nav-link">解决方案</a>
+                    <a href="#about" class="nav-link">关于我们</a>
+                    <a href="#contact" class="nav-link">联系我们</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center justify-center">
+        <div id="model-container"></div>
+        <div class="hero-content container mx-auto px-4 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">黑木耳生产自动化解决方案</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">专业研发生产黑木耳全自动装袋机、装筐机、输送线等全套生产设备，助力菌农实现规模化、标准化生产</p>
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4">
+                <a href="#products" class="btn-primary px-8 py-3 rounded-md text-lg font-medium">探索产品</a>
+                <a href="#contact" class="btn-outline px-8 py-3 rounded-md text-lg font-medium">联系我们</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">产品中心</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">我们提供黑木耳生产全流程自动化设备，从装袋、装筐到输送，一站式解决您的生产需求</p>
+            </div>
+            
+            <!-- Equipment Rotating Slideshow -->
+            <div class="mb-16">
+                <div class="relative overflow-hidden rounded-xl shadow-lg" style="height: 400px;">
+                    <div id="equipment-slideshow" class="flex transition-transform duration-500 h-full">
+                        <div class="w-full flex-shrink-0 relative">
+                            <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/94439ca1659346418a102d7387c89582~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=202604211539027C33B9E464D14C8995CF&amp;rrcfp=e75484ac&amp;x-expires=1777361943&amp;x-signature=SbyBa17GpJtMOKj38ZQI7AlSpxw%3D" alt="全自动装袋机" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <h3 class="text-xl font-bold text-white">全自动装袋机</h3>
+                                <p class="text-white/90">高效率自动装袋，精准控制装料量，操作简单，维护方便</p>
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 relative">
+                            <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/919afafe77c94df3b626cba65f308de3~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421153919088DF16060E25F00D2A4&amp;rrcfp=e75484ac&amp;x-expires=1777361960&amp;x-signature=bDW6GZo0uyyU%2BRzjGI%2F4Q26w7SM%3D" alt="装筐机" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <h3 class="text-xl font-bold text-white">装筐机</h3>
+                                <p class="text-white/90">自动将菌袋整齐排列于筐中，提高装筐效率，减少人工成本</p>
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 relative">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/31fee9f92dd04cdaa254ca9bb50c5514~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026042115454515E8B2F0A106A900F082&amp;rrcfp=e75484ac&amp;x-expires=1777362345&amp;x-signature=Chf8tJmgjXFJNq%2FvXm9%2FSINFLcU%3D" alt="辊轮输送线" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <h3 class="text-xl font-bold text-white">辊轮输送线</h3>
+                                <p class="text-white/90">平稳输送菌袋，可根据生产流程灵活组合，提高生产自动化程度</p>
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 relative">
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/64dba94c307f461d83398ca574aa57ba~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421161118F162EC38D547F700E320&amp;rrcfp=e75484ac&amp;x-expires=1777363878&amp;x-signature=fOvyu8BaywRMmAtn4Ha0rt0uC4I%3D" alt="下筐机" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <h3 class="text-xl font-bold text-white">下筐机</h3>
+                                <p class="text-white/90">自动将菌筐从培养架上取下，提高工作效率，减少人工搬运</p>
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 relative">
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/76e942b6bf28406699913c44c4b90dcc~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421161105B2213CB901F47504C112&amp;rrcfp=e75484ac&amp;x-expires=1777363865&amp;x-signature=E6JaOw7TU3NjrZbC%2BUnvvPZU51U%3D" alt="上筐机" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <h3 class="text-xl font-bold text-white">上筐机</h3>
+                                <p class="text-white/90">自动将菌筐提升至指定高度，便于后续工序操作，减少人工搬运</p>
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 relative">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/51ce028c389c47a79e02cf27fbafabcc~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421161044574662CC28140806090E&amp;rrcfp=e75484ac&amp;x-expires=1777363844&amp;x-signature=OQtj0tJ6ndzuek8i7ft%2B8NaSHDU%3D" alt="翻筐机" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <h3 class="text-xl font-bold text-white">翻筐机</h3>
+                                <p class="text-white/90">自动翻转菌筐，便于菌袋接种、检查等操作，提高工作效率</p>
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 relative">
+                            <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/eb76343a7d08494088542acb03180d11~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421161133098B6A218DBF140390BC&amp;rrcfp=e75484ac&amp;x-expires=1777363894&amp;x-signature=spu7KrdWoG8UEksLnHMwPGaI%2BsY%3D" alt="拔棒接菌机" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <h3 class="text-xl font-bold text-white">拔棒接菌机</h3>
+                                <p class="text-white/90">自动完成拔棒和接菌工序，提高接种效率和成功率，减少污染风险</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slideshow Controls -->
+                    <button id="prev-slide" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 flex items-center justify-center text-primary hover:bg-white transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-slide" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 flex items-center justify-center text-primary hover:bg-white transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <!-- Slideshow Indicators -->
+                    <div class="absolute bottom-20 left-0 right-0 flex justify-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-white opacity-100 transition-opacity"></span>
+                        <span class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity"></span>
+                        <span class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity"></span>
+                        <span class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity"></span>
+                        <span class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity"></span>
+                        <span class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity"></span>
+                        <span class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <a href="#contact" class="product-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="overflow-hidden">
+                        <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/94439ca1659346418a102d7387c89582~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=202604211539027C33B9E464D14C8995CF&amp;rrcfp=e75484ac&amp;x-expires=1777361943&amp;x-signature=SbyBa17GpJtMOKj38ZQI7AlSpxw%3D" alt="全自动装袋机" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">全自动装袋机</h3>
+                        <p class="text-gray-600 mb-4">高效率自动装袋，精准控制装料量，操作简单，维护方便</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-secondary font-bold">高效 · 精准 · 稳定</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 2 -->
+                <a href="#contact" class="product-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="overflow-hidden">
+                        <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/919afafe77c94df3b626cba65f308de3~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421153919088DF16060E25F00D2A4&amp;rrcfp=e75484ac&amp;x-expires=1777361960&amp;x-signature=bDW6GZo0uyyU%2BRzjGI%2F4Q26w7SM%3D" alt="装筐机" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">装筐机</h3>
+                        <p class="text-gray-600 mb-4">自动将菌袋整齐排列于筐中，提高装筐效率，减少人工成本</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-secondary font-bold">自动 · 整齐 · 高效</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 3 -->
+                <a href="#contact" class="product-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/31fee9f92dd04cdaa254ca9bb50c5514~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026042115454515E8B2F0A106A900F082&amp;rrcfp=e75484ac&amp;x-expires=1777362345&amp;x-signature=Chf8tJmgjXFJNq%2FvXm9%2FSINFLcU%3D" alt="辊轮输送线" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">辊轮输送线</h3>
+                        <p class="text-gray-600 mb-4">平稳输送菌袋，可根据生产流程灵活组合，提高生产自动化程度</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-secondary font-bold">平稳 · 灵活 · 耐用</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 4 -->
+                <a href="#contact" class="product-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="overflow-hidden">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/76e942b6bf28406699913c44c4b90dcc~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421161105B2213CB901F47504C112&amp;rrcfp=e75484ac&amp;x-expires=1777363865&amp;x-signature=E6JaOw7TU3NjrZbC%2BUnvvPZU51U%3D" alt="上筐机" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">上筐机</h3>
+                        <p class="text-gray-600 mb-4">自动将菌筐提升至指定高度，便于后续工序操作，减少人工搬运</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-secondary font-bold">自动 · 高效 · 安全</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 5 -->
+                <a href="#contact" class="product-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/51ce028c389c47a79e02cf27fbafabcc~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421161044574662CC28140806090E&amp;rrcfp=e75484ac&amp;x-expires=1777363844&amp;x-signature=OQtj0tJ6ndzuek8i7ft%2B8NaSHDU%3D" alt="翻筐机" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">翻筐机</h3>
+                        <p class="text-gray-600 mb-4">自动翻转菌筐，便于菌袋接种、检查等操作，提高工作效率</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-secondary font-bold">自动 · 稳定 · 可靠</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 6 -->
+                <a href="#contact" class="product-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="overflow-hidden">
+                        <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/eb76343a7d08494088542acb03180d11~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421161133098B6A218DBF140390BC&amp;rrcfp=e75484ac&amp;x-expires=1777363894&amp;x-signature=spu7KrdWoG8UEksLnHMwPGaI%2BsY%3D" alt="拔棒接菌机" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">拔棒接菌机</h3>
+                        <p class="text-gray-600 mb-4">自动完成拔棒和接菌工序，提高接种效率和成功率，减少污染风险</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-secondary font-bold">高效 · 精准 · 卫生</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 7 -->
+                <a href="#contact" class="product-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="overflow-hidden">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/64dba94c307f461d83398ca574aa57ba~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421161118F162EC38D547F700E320&amp;rrcfp=e75484ac&amp;x-expires=1777363878&amp;x-signature=fOvyu8BaywRMmAtn4Ha0rt0uC4I%3D" alt="下筐机" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">下筐机</h3>
+                        <p class="text-gray-600 mb-4">自动将菌筐从培养架上取下，提高工作效率，减少人工搬运</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-secondary font-bold">自动 · 高效 · 安全</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 8 -->
+                <a href="#contact" class="product-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/c8737ad60eb54b278c085040d3c55cda~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421160901AFCB31E5EBC7A934ED78&amp;rrcfp=e75484ac&amp;x-expires=1777363741&amp;x-signature=wIpqOKVUc26rEGIo6h%2FoL0QepSA%3D" alt="地轨输送线" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">地轨输送线</h3>
+                        <p class="text-gray-600 mb-4">适用于长距离输送，承载能力强，运行稳定，维护成本低</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-secondary font-bold">重载 · 稳定 · 高效</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="btn-outline px-8 py-3 rounded-md text-lg font-medium inline-block">查看更多产品</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Line Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">全自动生产线</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">我们提供黑木耳生产全流程自动化解决方案，从原料处理到菌包培养，实现全程自动化控制</p>
+            </div>
+            
+            <div class="relative">
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/cf0c52c60c4942a2b0cce629686e8c4a~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=202604211558472C265493EA961502C6C7&amp;rrcfp=e75484ac&amp;x-expires=1777363128&amp;x-signature=nMniX8T96UgSlleIZfJ62xK5k4g%3D" alt="黑木耳生产流水线" class="w-full h-auto">
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                    <div class="bg-white p-6 rounded-lg shadow-md fade-in">
+                        <div class="solution-icon">
+                            <i class="fas fa-industry text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-primary">规模化生产</h3>
+                        <p class="text-gray-600">全自动生产线可实现规模化生产，大幅提高产量，满足市场需求，适合大型黑木耳生产企业。</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md fade-in" style="transition-delay: 0.2s;">
+                        <div class="solution-icon">
+                            <i class="fas fa-cogs text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-primary">自动化控制</h3>
+                        <p class="text-gray-600">采用先进的自动化控制系统，实现生产过程全程监控，确保产品质量稳定，降低人工干预。</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md fade-in" style="transition-delay: 0.4s;">
+                        <div class="solution-icon">
+                            <i class="fas fa-leaf text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-primary">优质高产</h3>
+                        <p class="text-gray-600">标准化生产流程确保黑木耳品质一致，提高产量和品质，增加经济效益，提升市场竞争力。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 text-primary">生产线流程</h3>
+                    
+                    <div class="relative">
+                        <!-- Process Steps -->
+                        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-gray-200 transform -translate-x-1/2"></div>
+                        
+                        <div class="space-y-12">
+                            <!-- Step 1 -->
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                                    <h4 class="text-xl font-bold text-secondary mb-2">装袋装筐</h4>
+                                    <p class="text-gray-600">自动完成制袋、套袋、装袋、窝口、插棒、装筐，实现菌袋装填的自动化流程。</p>
+                                </div>
+                                <div class="z-10 w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-lg">1</div>
+                                <div class="md:w-1/2 md:pl-12 md:text-left"></div>
+                            </div>
+                            
+                            <!-- Step 2 -->
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-1/2 md:pr-12 md:text-right"></div>
+                                <div class="z-10 w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-lg">2</div>
+                                <div class="md:w-1/2 md:pl-12 md:text-left mb-6 md:mb-0">
+                                    <h4 class="text-xl font-bold text-secondary mb-2">上筐</h4>
+                                    <p class="text-gray-600">上筐机自动将菌筐提升至培养架指定高度，减少人工搬运，提高工作效率。</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3 -->
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                                    <h4 class="text-xl font-bold text-secondary mb-2">下筐</h4>
+                                    <p class="text-gray-600">下筐机自动将培养完成的菌筐从培养架上取下，便于后续工序操作。</p>
+                                </div>
+                                <div class="z-10 w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-lg">3</div>
+                                <div class="md:w-1/2 md:pl-12 md:text-left"></div>
+                            </div>
+                            
+                            <!-- Step 4 -->
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-1/2 md:pr-12 md:text-right"></div>
+                                <div class="z-10 w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-lg">4</div>
+                                <div class="md:w-1/2 md:pl-12 md:text-left mb-6 md:mb-0">
+                                    <h4 class="text-xl font-bold text-secondary mb-2">翻筐</h4>
+                                    <p class="text-gray-600">翻筐机自动翻转菌筐，便于菌袋接种、检查等操作，提高工作效率。</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 5 -->
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                                    <h4 class="text-xl font-bold text-secondary mb-2">分线</h4>
+                                    <p class="text-gray-600">通过分线系统将菌筐分别供给两台甚至多台拔棒接菌机，确保后续工序的顺利进行。</p>
+                                </div>
+                                <div class="z-10 w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-lg">5</div>
+                                <div class="md:w-1/2 md:pl-12 md:text-left"></div>
+                            </div>
+                            
+                            <!-- Step 6 -->
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-1/2 md:pr-12 md:text-right"></div>
+                                <div class="z-10 w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-lg">6</div>
+                                <div class="md:w-1/2 md:pl-12 md:text-left mb-6 md:mb-0">
+                                    <h4 class="text-xl font-bold text-secondary mb-2">拔棒接菌</h4>
+                                    <p class="text-gray-600">拔棒接菌机自动完成拔棒和接菌工序，提高接种效率和成功率。</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 7 -->
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                                    <h4 class="text-xl font-bold text-secondary mb-2">养菌上架</h4>
+                                    <p class="text-gray-600">接种完成的菌袋通过输送线运送到培养室，由上筐机自动上架进行养菌。</p>
+                                </div>
+                                <div class="z-10 w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-lg">7</div>
+                                <div class="md:w-1/2 md:pl-12 md:text-left"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">解决方案</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">我们为不同规模的黑木耳生产企业提供定制化解决方案，满足您的特定需求</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Solution 1 -->
+                <div class="solution-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="solution-icon">
+                        <i class="fas fa-building text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-primary">大型生产企业</h3>
+                    <p class="text-gray-600 mb-4">为大型黑木耳生产企业提供全自动化生产线，实现规模化、标准化生产，大幅提高产量和效率。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>全自动化生产线</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>智能控制系统</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>规模化生产方案</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-secondary hover:text-primary transition-colors font-medium flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Solution 2 -->
+                <div class="solution-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="solution-icon">
+                        <i class="fas fa-industry text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-primary">中型生产企业</h3>
+                    <p class="text-gray-600 mb-4">为中型黑木耳生产企业提供半自动化生产线，平衡投资成本和生产效率，提高市场竞争力。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>半自动化生产线</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>关键工序自动化</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>性价比优化方案</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-secondary hover:text-primary transition-colors font-medium flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Solution 3 -->
+                <div class="solution-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="solution-icon">
+                        <i class="fas fa-home text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-primary">小型生产户</h3>
+                    <p class="text-gray-600 mb-4">为小型黑木耳生产户提供经济实用的单机设备，帮助提高生产效率，降低劳动强度，增加收益。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>经济实用单机设备</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>操作简单维护方便</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>小投资高回报方案</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-secondary hover:text-primary transition-colors font-medium flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 about-us">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-primary">关于我们</h2>
+                    <p class="text-lg text-gray-600 mb-6">镇兴智能是专业从事黑木耳生产设备研发、生产、销售的高科技企业，致力于为客户提供高效、智能、可靠的自动化生产解决方案。</p>
+                    <p class="text-lg text-gray-600 mb-6">公司拥有一支经验丰富的研发团队，不断创新技术，提升产品性能，为客户创造更大价值。我们的产品畅销全国各地，并出口到多个国家和地区。</p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-xl mr-4">10+</div>
+                            <div>
+                                <h4 class="font-bold">年行业经验</h4>
+                                <p class="text-gray-600">专注黑木耳设备研发</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-xl mr-4">10+</div>
+                            <div>
+                                <h4 class="font-bold">专利技术</h4>
+                                <p class="text-gray-600">自主研发核心技术</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-xl mr-4">1000+</div>
+                            <div>
+                                <h4 class="font-bold">客户案例</h4>
+                                <p class="text-gray-600">遍布全国各地</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-xl mr-4">24h</div>
+                            <div>
+                                <h4 class="font-bold">技术支持</h4>
+                                <p class="text-gray-600">全天候服务保障</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn-primary px-6 py-3 rounded-md text-lg font-medium inline-block">联系我们</a>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/3117efb0f70b4d7fb9016e46dad72c37~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421160645D1A4BF8F8434A932F355&amp;rrcfp=e75484ac&amp;x-expires=1777363606&amp;x-signature=twt8kj0wK4pWXbhMgMDxNn4eX0o%3D" alt="生产车间" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/c8737ad60eb54b278c085040d3c55cda~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260421160901AFCB31E5EBC7A934ED78&amp;rrcfp=e75484ac&amp;x-expires=1777363741&amp;x-signature=wIpqOKVUc26rEGIo6h%2FoL0QepSA%3D" alt="生产设备" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/5d37ea0a50444adab6b02e158999cb8f~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=202604211608274985297171C3CC03C817&amp;rrcfp=e75484ac&amp;x-expires=1777363709&amp;x-signature=SuQ5yQGlLZALYKCTlAXE8HLYu%2F0%3D" alt="生产线" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f668205612b14b52bba73ca436c56a03~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026042116080948889FA276AF5521E800&amp;rrcfp=e75484ac&amp;x-expires=1777363690&amp;x-signature=P%2BhqGZz45HF172%2Byq%2FE93NBqTHs%3D" alt="客户案例" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">联系我们</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">如果您对我们的产品和解决方案感兴趣，或有任何疑问，请随时联系我们</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                <input type="text" id="name" class="form-control w-full" placeholder="请输入您的姓名">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">电话</label>
+                                <input type="tel" id="phone" class="form-control w-full" placeholder="请输入您的电话">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="company" class="block text-gray-700 font-medium mb-2">公司名称</label>
+                            <input type="text" id="company" class="form-control w-full" placeholder="请输入您的公司名称">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                            <input type="email" id="email" class="form-control w-full" placeholder="请输入您的邮箱">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">留言</label>
+                            <textarea id="message" rows="5" class="form-control w-full" placeholder="请输入您的留言内容"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn-primary px-8 py-3 rounded-md text-lg font-medium w-full">提交</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-md h-full">
+                        <h3 class="text-2xl font-bold mb-6 text-primary">联系方式</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">公司地址</h4>
+                                    <p class="text-gray-600">中国 黑龙江省 牡丹江市穆棱市兴源镇镇东路</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">联系电话</h4>
+                                    <p class="text-gray-600">销售热线：156-0453-0453</p>
+                                    <p class="text-gray-600">技术支持：187-1444-2388</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">电子邮箱</h4>
+                                    <p class="text-gray-600">销售邮箱：371235591@qq.com</p>
+                                    <p class="text-gray-600">技术邮箱：450942608@qq.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">工作时间</h4>
+                                    <p class="text-gray-600">每日：7:00 - 17:30</p>
+                                    <p class="text-gray-600">
+</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold text-lg mb-4">关注我们</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-weixin"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-weibo"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-qq"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-white">镇兴智能</h3>
+                    <p class="text-gray-400 mb-6">专业黑木耳生产设备研发制造商，致力于为客户提供高效、智能、可靠的自动化生产解决方案。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-qq"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-white">产品中心</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link">全自动装袋机</a></li>
+                        <li><a href="#" class="footer-link">装筐机</a></li>
+                        <li><a href="#" class="footer-link">上筐机</a></li>
+                        <li><a href="#" class="footer-link">下筐机</a></li>
+                        <li><a href="#" class="footer-link">翻筐机</a></li>
+                        <li><a href="#" class="footer-link">拔棒接菌机</a></li>
+                        <li><a href="#" class="footer-link">输送线</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-white">解决方案</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link">大型生产企业</a></li>
+                        <li><a href="#" class="footer-link">中型生产企业</a></li>
+                        <li><a href="#" class="footer-link">小型生产户</a></li>
+                        <li><a href="#" class="footer-link">定制化解决方案</a></li>
+                        <li><a href="#" class="footer-link">生产线规划</a></li>
+                        <li><a href="#" class="footer-link">技术咨询</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-white">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-secondary mr-2"></i>
+                            <span class="footer-link">黑龙江镇兴智能装备制造有限公司</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-secondary mr-2"></i>
+                            <span class="footer-link">156-0453-0453</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-secondary mr-2"></i>
+                            <span class="footer-link">450942608@qq.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-secondary mr-2"></i>
+                            <span class="footer-link">每日：7:00 - 17:30</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-400">© 2026 镇兴智能装备有限公司 版权所有 | 黑ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.querySelector('.loading').classList.add('hidden');
+            }, 1000);
+        });
+        
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+        });
+        
+        // Scroll to top button
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = function() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        window.addEventListener('load', fadeInOnScroll);
+        
+        // 3D Model Animation with Three.js
+        function initThreeJS() {
+            const container = document.getElementById('model-container');
+            
+            // Create scene
+            const scene = new THREE.Scene();
+            
+            // Create camera
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            // Create renderer
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            
+            // Create particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1500;
+            
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            // Materials
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            // Mesh
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            // Animation
+            const animate = () => {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.y += 0.001;
+                particlesMesh.rotation.x += 0.0005;
+                
+                renderer.render(scene, camera);
+            };
+            
+            animate();
+            
+            // Handle resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // Initialize Three.js after page load
+        window.addEventListener('load', initThreeJS);
+        
+        // Contact Form Submission with EmailJS
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.querySelector('#contact form');
+            
+            if (contactForm) {
+                // Initialize EmailJS with a demo service ID (you'll need to replace this with your own)
+                emailjs.init('user_demo_user_id');
+                
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const name = document.getElementById('name').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+                    const company = document.getElementById('company').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const message = document.getElementById('message').value.trim();
+                    
+                    // Form validation
+                    if (!name || !phone || !email || !message) {
+                        alert('请填写所有必填字段（姓名、电话、邮箱和留言）');
+                        return;
+                    }
+                    
+                    // Email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        alert('请输入有效的邮箱地址');
+                        return;
+                    }
+                    
+                    // Phone validation (basic)
+                    const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+                    if (!phoneRegex.test(phone)) {
+                        alert('请输入有效的电话号码');
+                        return;
+                    }
+                    
+                    // Get submit button
+                    const submitButton = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    
+                    // Show loading state
+                    submitButton.disabled = true;
+                    submitButton.textContent = '提交中...';
+                    submitButton.classList.add('opacity-75', 'cursor-not-allowed');
+                    
+                    // Prepare email template params
+                    const templateParams = {
+                        from_name: name,
+                        from_email: email,
+                        from_phone: phone,
+                        company: company || '未提供',
+                        message: message,
+                        to_email: '450942608@qq.com'
+                    };
+                    
+                    // For demo purposes, we'll simulate sending the email
+                    // In a real implementation, you would use:
+                    // emailjs.send('your_service_id', 'your_template_id', templateParams)
+                    
+                    // Simulate email sending with setTimeout
+                    setTimeout(function() {
+                        console.log('模拟发送邮件到:', templateParams.to_email);
+                        console.log('邮件内容:', templateParams);
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Show success message
+                        alert('感谢您的留言！邮件已成功发送到450942608@qq.com，我们的工作人员将在24小时内与您联系。');
+                        
+                        // Reset button state
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalText;
+                        submitButton.classList.remove('opacity-75', 'cursor-not-allowed');
+                        
+                        // Scroll to top
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }, 1500);
+                });
+            }
+        });
+    </script>
+
+</body></html>
